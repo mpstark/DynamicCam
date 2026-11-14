@@ -106,7 +106,7 @@ L["Enemy Target"] = "敌方目标"
 L["Horizontal Strength"] = "水平强度"
 L["Vertical Strength"] = "垂直强度"
 L["Interaction Target (NPCs)"] = "交互目标 (NPC)"
-L["<targetFocus_desc>"] = "如果启用，镜头会自动尝试将目标拉近屏幕中心。强度决定了这种效果的强度。\n\n如果“敌方目标”和“交互目标”都启用，后者似乎有一个奇怪的错误：当首次与 NPC 交互时，镜头会像预期的那样平滑移动到新角度。但是当您退出交互时，它会立即跳转到之前的角度。然后当您再次开始交互时，它再次跳转到新角度。这在与新 NPC 交谈时是可重复的：只有第一次过渡是平滑的，所有后续的都是立即的。\n如果您想要同时使用“敌方目标”和“交互目标”，一个变通方法是只在需要它且不太可能发生 NPC 交互的 DynamicCam 情境下激活“敌方目标”（比如战斗）。"
+L["<targetFocus_desc>"] = "如果启用，镜头会自动尝试将目标拉近屏幕中心。强度决定了这种效果的强度。\n\n为使“敌方目标”生效，DynamicCam 会自动暂时禁用 WoW 的「动态眩晕」设置。因此，如果你需要「动态眩晕」设置，请不要在这些情境下使用“敌方目标”。（“交互目标”不受此影响。）\n\n如果“敌方目标”和“交互目标”都启用，后者似乎有一个奇怪的错误：当首次与 NPC 交互时，镜头会像预期的那样平滑移动到新角度。但是当您退出交互时，它会立即跳转到之前的角度。然后当您再次开始交互时，它再次跳转到新角度。这在与新 NPC 交谈时是可重复的：只有第一次过渡是平滑的，所有后续的都是立即的。\n如果您想要同时使用“敌方目标”和“交互目标”，一个变通方法是只在需要它且不太可能发生 NPC 交互的 DynamicCam 情境下激活“敌方目标”（比如战斗）。"
 
 
 --------------------------------------------------------------------------------
@@ -126,7 +126,7 @@ L["Dead Zone"] = "死区"
 L["Radius of head movement not affecting the camera. (See explanation below.)"] = "头部移动不影响镜头的半径。（见下文解释。）"
 L["(slider value devided by 10)"] = "（滑块值除以 10）"
 L["Requires /reload to come into effect!"] = "需要 /reload 才能生效！"
-L["<headTracking_desc>"] = "启用头部追踪后，镜头会跟随您角色头部的移动。（虽然这可能有助于沉浸感，但如果您对“动态眩晕”敏感，也可能导致恶心。）\n\n“强度”设置决定了这种效果的强度。将其设置为 0 可以禁用头部追踪。“惯性”设置决定了镜头对头部移动的反应速度。将其设置为 0 也会禁用头部追踪。“站立”、“移动”和“第一人称”三种情况可以单独设置。“第一人称”没有“强度”设置，因为它分别沿用“站立”和“移动”的“强度”设置。如果您想单独激活或禁用“第一人称”，请使用“惯性”滑块来禁用不需要的情况。\n\n使用“范围缩放”设置，您可以设定超过此镜头距离时减少或禁用头部追踪。例如，如果滑块设置为 30，当镜头距离您角色超过 30 码时，将没有头部追踪。但是，从完全头部追踪到无头部追踪有一个逐渐过渡的过程，从滑块值的三分之一开始。例如，如果值设置为 30，当镜头距离小于 10 码时，有完全的头部追踪。从 10 码开始，头部追踪逐渐减少，直到从 30 码开始完全禁用。因此，最大值 117 允许在最大镜头距离 39 码时进行完全头部追踪。（提示：使用 DynamicCam 的“鼠标缩放”视觉辅助工具在设置期间了解当前镜头距离。）\n\n“死区”设置可以用来忽略较小的头部移动。将其设置为 0 可以让镜头跟随每一个微小的头部移动，而将其设置为更大的值则只跟随较大的移动。请注意，更改此设置只有在重新加载界面（在控制台中输入 /reload）后才生效。"
+L["<headTracking_desc>"] = "启用头部追踪后，镜头会跟随您角色头部的移动。（虽然这可能有助于沉浸感，但如果您对“动态眩晕”敏感，也可能导致恶心。）\n\n为使此功能生效，DynamicCam 会自动暂时禁用 WoW 的「动态眩晕」设置。因此，如果你需要「动态眩晕」设置，请不要在这些情境下使用头部追踪。\n\n“强度”设置决定了这种效果的强度。将其设置为 0 可以禁用头部追踪。“惯性”设置决定了镜头对头部移动的反应速度。将其设置为 0 也会禁用头部追踪。“站立”、“移动”和“第一人称”三种情况可以单独设置。“第一人称”没有“强度”设置，因为它分别沿用“站立”和“移动”的“强度”设置。如果您想单独激活或禁用“第一人称”，请使用“惯性”滑块来禁用不需要的情况。\n\n使用“范围缩放”设置，您可以设定超过此镜头距离时减少或禁用头部追踪。例如，如果滑块设置为 30，当镜头距离您角色超过 30 码时，将没有头部追踪。但是，从完全头部追踪到无头部追踪有一个逐渐过渡的过程，从滑块值的三分之一开始。例如，如果值设置为 30，当镜头距离小于 10 码时，有完全的头部追踪。从 10 码开始，头部追踪逐渐减少，直到从 30 码开始完全禁用。因此，最大值 117 允许在最大镜头距离 39 码时进行完全头部追踪。（提示：使用 DynamicCam 的“鼠标缩放”视觉辅助工具在设置期间了解当前镜头距离。）\n\n“死区”设置可以用来忽略较小的头部移动。将其设置为 0 可以让镜头跟随每一个微小的头部移动，而将其设置为更大的值则只跟随较大的移动。请注意，更改此设置只有在重新加载界面（在控制台中输入 /reload）后才生效。"
 
 
 --------------------------------------------------------------------------------
@@ -488,18 +488,15 @@ L["blank"] = "空白"
 L["Enter name for custom situation:"] = "输入自定义情境的名称："
 L["Cancel"] = "取消"
 L["Create"] = "创建"
-L["While you are using horizontal camera offset, DynamicCam prevents CameraKeepCharacterCentered!"] = "当您使用水平镜头偏移时，DynamicCam 会阻止 CameraKeepCharacterCentered！"
-L["While you are using horizontal camera offset, DynamicCam prevents CameraReduceUnexpectedMovement!"] = "当您使用水平镜头偏移时，DynamicCam 会阻止 CameraReduceUnexpectedMovement！"
-L["While you are using vertical camera pitch, DynamicCam prevents CameraKeepCharacterCentered!"] = "当您使用垂直镜头俯仰时，DynamicCam 会阻止 CameraKeepCharacterCentered！"
 
 
 --------------------------------------------------------------------------------
 -- CvarMonitor.lua
 --------------------------------------------------------------------------------
 L["Disabled"] = "已禁用"
-L["Attention"] = "注意"
 L["Your DynamicCam addon lets you adjust horizontal and vertical mouse look speed individually! Just go to the \"Mouse Look\" settings of DynamicCam to make the adjustments there."] = "您的 DynamicCam 插件允许您分别调整水平和垂直鼠标观察速度！只需转到 DynamicCam 的“鼠标观察”设置即可在那里进行调整。"
-L["The \"%s\" setting is disabled by DynamicCam, while you are using the horizontal camera over shoulder offset."] = "DynamicCam 禁用了“%s”设置，因为您正在使用水平镜头肩部偏移。"
+L["The \"%s\" setting is disabled by DynamicCam, while you are using horizontal offset, enemy target focus or head tracking."] = "DynamicCam 禁用了“%s”设置，因为您正在使用水平偏移、敌方目标焦点或头部追踪。"
+L["While you are using horizontal offset, enemy target focus or head tracking, DynamicCam prevents %s!"] = "当您使用水平偏移、敌方目标焦点或头部追踪时，DynamicCam 会阻止 %s！"
 L["cameraView=%s prevented by DynamicCam!"] = "cameraView=%s 被 DynamicCam 阻止！"
 
 

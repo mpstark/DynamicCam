@@ -80,9 +80,11 @@ DynamicCam.currentShoulderOffset = 0
 DynamicCam.conditionExecutionCache = {}
 
 
--- When the users sets ActionCam features that are prevented by Motion Sickness settings,
--- we temporarily disable these Motion Sicknes settings. But we restore them when no
--- affected ActionCam features are used any more.
+-- When the user sets ActionCam features that are prevented by Motion Sickness settings,
+-- we temporarily disable these Motion Sickness settings. But we restore them when no
+-- affected ActionCam features are used any more (see Options/CvarMonitor.lua).
+-- (In WoW Forever's Gamepad UI, GetCVar returns Blizzard's temp values here, but these
+-- stored-value restores are not used there.)
 DynamicCam.userCameraKeepCharacterCentered = DynamicCam.userCameraKeepCharacterCentered or GetCVar("CameraKeepCharacterCentered")
 DynamicCam.userCameraReduceUnexpectedMovement = DynamicCam.userCameraReduceUnexpectedMovement or GetCVar("CameraReduceUnexpectedMovement")
 
@@ -670,26 +672,8 @@ function DynamicCam:Startup()
 
 
 
-  if tonumber(GetCVar("CameraKeepCharacterCentered")) == 1 then
-
-    if tonumber(GetCVar("test_cameraOverShoulder")) ~= 0 then
-      print("|cFFFF0000" .. L["While you are using horizontal camera offset, DynamicCam prevents CameraKeepCharacterCentered!"] .. "|r")
-      SetCVar("CameraKeepCharacterCentered", false, "DynamicCam")
-
-    elseif tonumber(GetCVar("test_cameraDynamicPitch")) == 1 then
-      print("|cFFFF0000" .. L["While you are using vertical camera pitch, DynamicCam prevents CameraKeepCharacterCentered!"] .. "|r")
-      SetCVar("CameraKeepCharacterCentered", false, "DynamicCam")
-    end
-
-  end
-
-  -- As off 11.0.2 this is also needed for shoulder offset to take effect.
-  if tonumber(GetCVar("CameraReduceUnexpectedMovement")) == 1 then
-    if tonumber(GetCVar("test_cameraOverShoulder")) ~= 0 then
-      print("|cFFFF0000" .. L["While you are using horizontal camera offset, DynamicCam prevents CameraReduceUnexpectedMovement!"] .. "|r")
-      SetCVar("CameraReduceUnexpectedMovement", false, "DynamicCam")
-    end
-  end
+  -- Motion sickness settings blocking camera features in use (see Options/CvarMonitor.lua).
+  self:EnforceMotionSicknessCvars(true)
 
   -- https://github.com/Mpstark/DynamicCam/issues/40
   local validValuesCameraView = {[1] = true, [2] = true, [3] = true, [4] = true, [5] = true,}
