@@ -554,6 +554,16 @@ L["Manage Profiles"] = "Manage Profiles"
 L["<manageProfilesWarning>"] = "Like many addons, DynamicCam uses the \"AceDB-3.0\" library to manage profiles. What you have to understand is that there is nothing like \"Save Profile\" here. You can only create new profiles and you can copy settings from another profile into the currently active one. Whatever change you make for the currently active profile is immediately saved! There is nothing like \"cancel\" or \"discard changes\". The \"Reset Profile\" button only resets to the global default profile.\n\nSo if you like your DynamicCam settings, you should create another profile into which you copy these settings as a backup. When you don't use this backup profile as your active profile, you can experiment with the settings and return to your original profile at any time by selecting your backup profile in the \"Copy from\" box.\n\nIf you want to switch profiles via macro, you can use the following:\n/run DynamicCam.db:SetProfile(\"Profile name here\")\n\n"
 L["Profile presets"] = "Profile presets"
 L["Import / Export"] = "Import / Export"
+L["Export a profile into a text string, to share it or to keep it as a backup."] = "Export a profile into a text string, to share it or to keep it as a backup."
+L["Profile"] = "Profile"
+L["The profile to export. Other players see its name when they import it."] = "The profile to export. Other players see its name when they import it."
+L["Export as"] = "Export as"
+L["Optional. The profile name other players get when they import it. By default, the name of the exported profile."] = "Optional. The profile name other players get when they import it. By default, the name of the exported profile."
+L["Generate export string"] = "Generate export string"
+L["<importHelp>"] = "Paste the import string of a profile or a situation below, then click \"Import\".\n\nAn imported profile is added as a new profile: select it in \"Manage Profiles\". An imported stock situation replaces that situation in your current profile; an imported custom situation is added as a new one."
+L["Imported profile name"] = "Imported profile name"
+L["Optional. The name of the profile the import creates. By default, the name chosen at export."] = "Optional. The name of the profile the import creates. By default, the name chosen at export."
+L["Import string"] = "Import string"
 
 
 --------------------------------------------------------------------------------

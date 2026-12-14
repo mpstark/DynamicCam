@@ -437,6 +437,16 @@ L["Manage Profiles"] = "管理配置文件"
 L["<manageProfilesWarning>"] = "与许多插件一样，DynamicCam 使用\"AceDB-3.0\"库来管理配置文件。您需要理解的是，这里没有\"保存配置文件\"这样的功能。您只能创建新的配置文件，并将设置从另一个配置文件复制到当前激活的配置文件中。您对当前激活的配置文件所做的任何更改都会立即保存！没有\"取消\"或\"放弃更改\"这样的功能。\"重置配置文件\"按钮只会重置为全局默认配置文件。\n\n因此，如果您喜欢您的 DynamicCam 设置，您应该创建另一个配置文件，将这些设置复制进去作为备份。当您不将此备份配置文件用作激活的配置文件时，您可以尝试各种设置，并随时通过在\"复制自\"框中选择您的备份配置文件来返回原始配置文件。\n\n如果您想通过宏切换配置文件，可以使用以下命令：\n/run DynamicCam.db:SetProfile(\"配置文件名称\")\n\n"
 L["Profile presets"] = "配置文件预设"
 L["Import / Export"] = "导入 / 导出"
+L["Export a profile into a text string, to share it or to keep it as a backup."] = "将配置文件导出为文本字符串，以便分享或作为备份保存。"
+L["Profile"] = "配置文件"
+L["The profile to export. Other players see its name when they import it."] = "要导出的配置文件。其他玩家导入时会看到它的名称。"
+L["Export as"] = "导出名称"
+L["Optional. The profile name other players get when they import it. By default, the name of the exported profile."] = "可选。其他玩家导入时得到的配置文件名称。默认为所导出配置文件的名称。"
+L["Generate export string"] = "生成导出字符串"
+L["<importHelp>"] = "在下方粘贴配置文件或情境的导入字符串，然后点击“导入”。\n\n导入的配置文件会作为新配置文件添加：请在“管理配置文件”中选择它。导入的默认情境会替换当前配置文件中的同一情境；导入的自定义情境会作为新情境添加。"
+L["Imported profile name"] = "导入的配置文件名称"
+L["Optional. The name of the profile the import creates. By default, the name chosen at export."] = "可选。导入所创建的配置文件的名称。默认为导出时选择的名称。"
+L["Import string"] = "导入字符串"
 
 
 --------------------------------------------------------------------------------

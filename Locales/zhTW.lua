@@ -437,6 +437,16 @@ L["Manage Profiles"] = "管理設定檔"
 L["<manageProfilesWarning>"] = "像許多外掛程式一樣，DynamicCam 使用「AceDB-3.0」庫來管理設定檔。您必須理解的是，這裡沒有「保存設定檔」之類的東西。您只能創建新設定檔，並且可以將設置從另一個設定檔複製到當前啟動的設定檔中。無論您對當前啟動的設定檔進行什麼更改，都會立即保存！沒有「取消」或「放棄更改」之類的東西。「重置設定檔」按鈕僅重置為全域預設設定檔。\n\n因此，如果您喜歡您的 DynamicCam 設置，您應該創建另一個設定檔，將這些設置複製進去作為備份。當您不使用此備份設定檔作為活動設定檔時，您可以試驗設置，並通過在「複製自」框中選擇您的備份設定檔，隨時返回到您的原始設定檔。\n\n如果您想通過巨集切換設定檔，可以使用以下命令：\n/run DynamicCam.db:SetProfile(\"此處填寫設定檔名稱\")\n\n"
 L["Profile presets"] = "設定檔預設"
 L["Import / Export"] = "匯入 / 匯出"
+L["Export a profile into a text string, to share it or to keep it as a backup."] = "將設定檔匯出為文字字串，以便分享或作為備份保存。"
+L["Profile"] = "設定檔"
+L["The profile to export. Other players see its name when they import it."] = "要匯出的設定檔。其他玩家匯入時會看到它的名稱。"
+L["Export as"] = "匯出名稱"
+L["Optional. The profile name other players get when they import it. By default, the name of the exported profile."] = "選填。其他玩家匯入時得到的設定檔名稱。預設為所匯出設定檔的名稱。"
+L["Generate export string"] = "產生匯出字串"
+L["<importHelp>"] = "在下方貼上設定檔或情境的匯入字串，然後點擊「匯入」。\n\n匯入的設定檔會作為新設定檔加入：請在「管理設定檔」中選擇它。匯入的預設情境會取代目前設定檔中的同一情境；匯入的自訂情境會作為新情境加入。"
+L["Imported profile name"] = "匯入的設定檔名稱"
+L["Optional. The name of the profile the import creates. By default, the name chosen at export."] = "選填。匯入所建立的設定檔名稱。預設為匯出時選擇的名稱。"
+L["Import string"] = "匯入字串"
 
 
 --------------------------------------------------------------------------------

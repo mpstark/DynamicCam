@@ -437,6 +437,16 @@ L["Manage Profiles"] = "프로필 관리"
 L["<manageProfilesWarning>"] = "많은 애드온과 마찬가지로 DynamicCam은 \"AceDB-3.0\" 라이브러리를 사용하여 프로필을 관리합니다. 이해해야 할 점은 여기에 \"프로필 저장\" 같은 것은 없다는 것입니다. 새 프로필만 만들 수 있으며 다른 프로필의 설정을 현재 활성 프로필로 복사할 수 있습니다. 현재 활성 프로필에 대해 변경하는 모든 내용은 즉시 저장됩니다! \"취소\"나 \"변경 사항 취소\" 같은 것은 없습니다. \"프로필 초기화\" 버튼은 전역 기본 프로필로만 초기화합니다.\n\n따라서 DynamicCam 설정이 마음에 들면 백업으로 이 설정을 복사할 다른 프로필을 만들어야 합니다. 이 백업 프로필을 활성 프로필로 사용하지 않을 때는 설정을 실험하고 언제든지 \"복사 원본\" 상자에서 백업 프로필을 선택하여 원래 프로필로 돌아갈 수 있습니다.\n\n매크로를 통해 프로필을 전환하려면 다음을 사용할 수 있습니다.\n/run DynamicCam.db:SetProfile(\"여기에 프로필 이름\")\n\n"
 L["Profile presets"] = "프로필 사전 설정"
 L["Import / Export"] = "가져오기 / 내보내기"
+L["Export a profile into a text string, to share it or to keep it as a backup."] = "프로필을 텍스트 문자열로 내보내 공유하거나 백업으로 보관합니다."
+L["Profile"] = "프로필"
+L["The profile to export. Other players see its name when they import it."] = "내보낼 프로필입니다. 다른 플레이어가 가져올 때 이 이름을 봅니다."
+L["Export as"] = "내보낼 이름"
+L["Optional. The profile name other players get when they import it. By default, the name of the exported profile."] = "선택 사항. 다른 플레이어가 가져올 때 받는 프로필 이름입니다. 기본값은 내보낸 프로필의 이름입니다."
+L["Generate export string"] = "내보내기 문자열 생성"
+L["<importHelp>"] = "아래에 프로필이나 상황의 가져오기 문자열을 붙여넣은 다음 \"가져오기\"을 클릭하세요.\n\n가져온 프로필은 새 프로필로 추가됩니다: \"프로필 관리\"에서 선택하세요. 가져온 기본 상황은 현재 프로필의 해당 상황을 대체하며, 가져온 사용자 지정 상황은 새 상황으로 추가됩니다."
+L["Imported profile name"] = "가져온 프로필 이름"
+L["Optional. The name of the profile the import creates. By default, the name chosen at export."] = "선택 사항. 가져오기로 생성되는 프로필의 이름입니다. 기본값은 내보낼 때 정한 이름입니다."
+L["Import string"] = "가져오기 문자열"
 
 
 --------------------------------------------------------------------------------

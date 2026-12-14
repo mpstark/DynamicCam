@@ -185,7 +185,7 @@ end
 -------------------
 -- IMPORT/EXPORT --
 -------------------
-function DynamicCam:ExportProfile(name, author)
+function DynamicCam:ExportProfile(name, author, exportName)
   if not name then
     self:Print("Cannot export a profile without a name!")
     return
@@ -194,16 +194,17 @@ function DynamicCam:ExportProfile(name, author)
   -- add profile metadata
   local exportTable = {}
   exportTable.type = "DC_PROFILE"
-  exportTable.name = name
+  exportTable.name = exportName or name
   if author then
     exportTable.author = author
   end
 
   -- minimize the table, removing all default entries
-  exportTable.profile = minimizeTable(self.db.profile, self.defaults.profile)
+  exportTable.profile = minimizeTable(self.db.profiles[name], self.defaults.profile)
 
   -- minimize the situations further, by removing their prototype defaults
-  for situationID, situation in pairs(exportTable.profile.situations) do
+  -- (a stored, inactive profile has no situations table when it only holds defaults)
+  for situationID, situation in pairs(exportTable.profile.situations or {}) do
     exportTable.profile.situations[situationID] = minimizeTable(situation, self.defaults.profile.situations["**"])
   end
 
@@ -305,7 +306,7 @@ function DynamicCam:ApplyImportedSettings(targetSituationID, selected)
   return true
 end
 
-function DynamicCam:Import(importString)
+function DynamicCam:Import(importString, profileName)
   -- convert the import string into a table
   local imported = stringToTable(importString)
   if not imported then
@@ -352,7 +353,7 @@ function DynamicCam:Import(importString)
     end
 
   elseif imported.type == "DC_PROFILE" then
-    local name = imported.name or "Imported"
+    local name = profileName or imported.name or "Imported"
     -- this in an imported profile
     if DynamicCamDB.profiles[name] == nil then
       self:ModernizeProfile(imported.profile)

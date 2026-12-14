@@ -80,7 +80,7 @@ local function UpdateCopiedSituationID(val)
   Options.copiedSituationID = val
 end
 
-local exportName, exportAuthor
+local exportName, exportAs, importName, importString
 
 
 
@@ -3576,59 +3576,82 @@ local profileSettings = {
       name = L["Import / Export"],
       order = 3,
       args = {
-        description = {
+        exportHelp = {
           type = "description",
-          name = L["Coming soon(TM)."],
+          name = L["Export a profile into a text string, to share it or to keep it as a backup."],
           order = 1,
         },
+        exportName = {
+          type = "select",
+          name = L["Profile"],
+          desc = L["The profile to export. Other players see its name when they import it."],
+          values = function()
+            local profiles = {}
+            for _, name in ipairs(DynamicCam.db:GetProfiles()) do
+              profiles[name] = name
+            end
+            return profiles
+          end,
+          get = function()
+            if not (exportName and DynamicCam.db.profiles[exportName]) then
+              exportName = DynamicCam.db:GetCurrentProfile()
+            end
+            return exportName
+          end,
+          set = function(_, newValue) exportName = newValue end,
+          order = 2,
+        },
+        exportAs = {
+          type = "input",
+          name = L["Export as"],
+          desc = L["Optional. The profile name other players get when they import it. By default, the name of the exported profile."],
+          get = function() return exportAs end,
+          set = function(_, newValue) exportAs = newValue end,
+          dialogControl = "DynamicCam_LiveEditBox",
+          order = 3,
+        },
+        export = {
+          type = "execute",
+          name = L["Generate export string"],
+          func = function() DynamicCam:PopupExportString(DynamicCam:ExportProfile(exportName, nil, exportAs ~= "" and exportAs or nil)) end,
+          order = 4,
+        },
 
-        -- TODO
-        -- helpText = {
-          -- type = "description",
-          -- name = "If you want to share your profile with others you can export it into a text string. Use \"Import\" to import strings you have received from others.",
-          -- order = 0,
-        -- },
-        -- name = {
-          -- type = "input",
-          -- name = "Profile Name (Required!)",
-          -- desc = "The name that other people will see when importing this profile.",
-          -- get = function() return exportName end,
-          -- set = function(_, newValue) exportName = newValue end,
-          -- --width = "double",
-          -- order = 1,
-        -- },
-        -- author = {
-          -- type = "input",
-          -- name = "Author (Optional)",
-          -- desc = "A name that will be attached to the export so that other people know whom it's from.",
-          -- get = function() return exportAuthor end,
-          -- set = function(_, newValue) exportAuthor = newValue end,
-          -- order = 2,
-        -- },
-        -- export = {
-          -- type = "execute",
-          -- name = "Generate export string",
-          -- disabled = function() return not (exportName and exportName ~= "") end,
-          -- func = function() DynamicCam:PopupExport(DynamicCam:ExportProfile(exportName, exportAuthor)) end,
-          -- order = 3,
-        -- },
+        blank5 = {type = "description", name = " ", order = 5, },
 
-        -- helpText = {
-          -- type = "description",
-          -- name = "If you have the DynamicCam import string for a profile or situation, paste it in the text box below to import it. You can generate such import strings yourself using the export functions in the \"Profiles\" or \"Situations\" sections of the DynamicCam settings.\n\n|cFFFF4040YOUR CURRENT PROFILE WILL BE OVERRIDDEN WITHOUT WARNING, SO MAKE A COPY IF YOU WANT TO KEEP IT!|r\n",
-          -- order = 4,
-        -- },
-        -- import = {
-          -- type = "input",
-          -- name = "Paste and hit Accept to import!",
-          -- desc = "Paste the DynamicCam import string of a profile or a situation.",
-          -- get = function() return "" end,
-          -- set = function(_, newValue) DynamicCam:Import(newValue) end,
-          -- multiline = 10,
-          -- width = "full",
-          -- order = 5,
-        -- },
-
+        importHelp = {
+          type = "description",
+          name = L["<importHelp>"],
+          order = 6,
+        },
+        importName = {
+          type = "input",
+          name = L["Imported profile name"],
+          desc = L["Optional. The name of the profile the import creates. By default, the name chosen at export."],
+          get = function() return importName end,
+          set = function(_, newValue) importName = newValue end,
+          dialogControl = "DynamicCam_LiveEditBox",
+          order = 7,
+        },
+        import = {
+          type = "input",
+          name = L["Import string"],
+          get = function() return importString end,
+          set = function(_, newValue) importString = newValue end,
+          dialogControl = "DynamicCam_LiveEditBox",
+          width = "full",
+          order = 8,
+        },
+        importButton = {
+          type = "execute",
+          name = L["Import"],
+          func = function()
+            if importString and importString ~= "" then
+              DynamicCam:Import(importString, importName ~= "" and importName or nil)
+            end
+          end,
+          order = 9,
+        },
       },
     },
   },
