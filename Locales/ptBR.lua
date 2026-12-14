@@ -437,6 +437,16 @@ L["Manage Profiles"] = "Gerenciar Perfis"
 L["<manageProfilesWarning>"] = "Como muitos addons, o DynamicCam usa a biblioteca \"AceDB-3.0\" para gerenciar perfis. O que você tem que entender é que não existe nada como \"Salvar Perfil\" aqui. Você só pode criar novos perfis e pode copiar configurações de outro perfil para o atualmente ativo. Qualquer alteração que você fizer para o perfil atualmente ativo é salva imediatamente! Não existe nada como \"cancelar\" ou \"descartar alterações\". O botão \"Redefinir Perfil\" redefine apenas para o perfil padrão global.\n\nEntão, se você gosta das suas configurações do DynamicCam, você deve criar outro perfil no qual você copia essas configurações como um backup. Quando você não usa este perfil de backup como seu perfil ativo, você pode experimentar com as configurações e retornar ao seu perfil original a qualquer momento selecionando seu perfil de backup na caixa \"Copiar de\".\n\nSe você quiser trocar de perfil via macro, você pode usar o seguinte:\n/run DynamicCam.db:SetProfile(\"Nome do perfil aqui\")\n\n"
 L["Profile presets"] = "Predefinições de perfil"
 L["Import / Export"] = "Importar / Exportar"
+L["Export a profile into a text string, to share it or to keep it as a backup."] = "Exporte um perfil para uma string de texto, para compartilhá-lo ou guardá-lo como backup."
+L["Profile"] = "Perfil"
+L["The profile to export. Other players see its name when they import it."] = "O perfil a exportar. Outros jogadores veem o nome dele ao importá-lo."
+L["Export as"] = "Exportar como"
+L["Optional. The profile name other players get when they import it. By default, the name of the exported profile."] = "Opcional. O nome de perfil que outros jogadores recebem ao importá-lo. Por padrão, o nome do perfil exportado."
+L["Generate export string"] = "Gerar string de exportação"
+L["<importHelp>"] = "Cole abaixo a string de importação de um perfil ou de uma situação e clique em \"Importar\".\n\nUm perfil importado é adicionado como um novo perfil: selecione-o em \"Gerenciar perfis\". Uma situação padrão importada substitui essa situação no seu perfil atual; uma situação personalizada importada é adicionada como nova."
+L["Imported profile name"] = "Nome do perfil importado"
+L["Optional. The name of the profile the import creates. By default, the name chosen at export."] = "Opcional. O nome do perfil criado pela importação. Por padrão, o nome escolhido na exportação."
+L["Import string"] = "String de importação"
 
 
 --------------------------------------------------------------------------------

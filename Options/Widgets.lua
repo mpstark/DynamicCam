@@ -1331,3 +1331,40 @@ do
 
   AceGUI:RegisterWidgetType(Type, Constructor, Version)
 end
+
+
+-------------------------------------------------------------------------------
+-- Live edit box
+-- A stock AceGUI EditBox without the "Okay" button, which hands each change to
+-- the option's set function directly. AceConfig's own setOnChange rebuilds the
+-- whole panel after every key, so the box loses focus and the next key
+-- triggers a key binding instead (e.g. O opens the social frame).
+-------------------------------------------------------------------------------
+do
+  local AceGUI = LibStub("AceGUI-3.0")
+  local Type, Version = "DynamicCam_LiveEditBox", 1
+
+  local function Constructor()
+    local widget = AceGUI:Create("EditBox")
+    widget.type = Type
+    widget.AceGUIWidgetVersion = Version
+
+    local stockOnAcquire = widget.OnAcquire
+    widget.OnAcquire = function(self)
+      stockOnAcquire(self)
+      self:DisableButton(true)
+    end
+    widget:DisableButton(true)
+
+    widget.editbox:HookScript("OnTextChanged", function(frame, userInput)
+      local option = widget:GetUserData("option")
+      if userInput and option and option.set then
+        option.set(nil, frame:GetText())
+      end
+    end)
+
+    return widget
+  end
+
+  AceGUI:RegisterWidgetType(Type, Constructor, Version)
+end
